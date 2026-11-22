@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "site.tar.gz"
+      - "site.part*"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -22,8 +22,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Prepare website
+      - name: Reassemble website archive
         run: |
+          cat site.part01 site.part02 site.part03 site.part04 | base64 --decode > site.tar.gz
           mkdir public
           tar -xzf site.tar.gz -C public
           touch public/.nojekyll
